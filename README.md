@@ -17,31 +17,31 @@
 
 Claude does the teaching and writing. Plain Python does the work that must be exact: finding the lesson and checking the labs.
 
+🟧 Claude · 🟩 Python · 🟪 repo content
+
 ```mermaid
-flowchart LR
-    I([Instructor])
+flowchart TD
+    I(["Instructor: green belt sprint 4 lessons 3 and 4"]):::person
+    I --> S["SKILL.md<br/>installed starter"]:::claude
+    S -->|downloads the latest version| W
 
-    subgraph Claude["Claude app or Claude Code"]
-        S["SKILL.md<br/>small installed starter"]
-        C["Claude<br/>plans, writes, builds"]
+    subgraph Repo["This repo"]
+        W[("workbooks/<br/>9 belts")]:::data --> L["lookup.py<br/>finds the lesson"]:::code
+        G["guide.md<br/>full instructions"]:::data
     end
 
-    subgraph Repo["This repo, main branch"]
-        G["guide.md<br/>full instructions"]
-        L["lookup.py<br/>finds the lesson"]
-        W[("workbooks/<br/>9 HTML files")]
-        K["check_lab.py<br/>checks lab files"]
-    end
+    L -->|objectives and notes| C["Claude<br/>plans, writes, builds"]:::claude
+    G --> C
+    C --> D["Slide deck"]:::out
+    C --> F["Lab files"]:::out
+    C --> R["Class report"]:::out
+    F --> K["check_lab.py<br/>every step has a solution"]:::code
 
-    I -->|"green belt sprint 4<br/>lessons 3 and 4"| S
-    S -->|downloads latest| Repo
-    W --> L
-    L -->|objectives and notes| C
-    G -->|how to build it| C
-    C <-->|"starter + solution"| K
-    C --> D["Slide deck"]
-    C --> F["Lab files"]
-    C --> R["Class report"]
+    classDef person fill:#1f6feb,stroke:#1f6feb,color:#ffffff
+    classDef claude fill:#b4521a,stroke:#b4521a,color:#ffffff
+    classDef code fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    classDef data fill:#6e40c9,stroke:#6e40c9,color:#ffffff
+    classDef out fill:#57606a,stroke:#57606a,color:#ffffff
 ```
 
 ### From one line to a finished class
@@ -77,16 +77,19 @@ The lookup returns a lesson, a question, or a list of what exists. It never fill
 
 ```mermaid
 flowchart TD
-    A["Request"] --> P{"Lesson plans<br/>attached?"}
-    P -->|Yes| Q["Ask: belt or camp?"]
-    Q -->|Belt| T1["100-minute deck"]
-    Q -->|Camp| T2["6-hour deck"]
-    P -->|No| B{"Belt, sprint and<br/>lesson found?"}
-    B -->|Yes| T1
-    B -->|"Two versions fit"| V["Ask which one,<br/>showing both titles"]
-    B -->|"Not in the workbook"| N["Show the lessons<br/>that do exist"]
-    V --> B
-    N --> B
+    A(["Request"]):::person --> P{"Lesson plans<br/>attached?"}
+    P -->|Yes| Q["Ask: belt or camp?"]:::claude
+    P -->|No| B["lookup.py"]:::code
+    Q -->|Belt| T1["100-minute deck"]:::out
+    Q -->|Camp| T2["6-hour deck"]:::out
+    B -->|Found| T1
+    B -->|"Two versions fit"| V["Ask which one"]:::claude
+    B -->|"Not there"| N["Show what exists"]:::claude
+
+    classDef person fill:#1f6feb,stroke:#1f6feb,color:#ffffff
+    classDef claude fill:#b4521a,stroke:#b4521a,color:#ffffff
+    classDef code fill:#1a7f37,stroke:#1a7f37,color:#ffffff
+    classDef out fill:#57606a,stroke:#57606a,color:#ffffff
 ```
 
 A time in the request ("60 minutes") replaces the default. This chart shows the lesson generator; the report generator uses the same lookup.
@@ -96,12 +99,16 @@ A time in the request ("60 minutes") replaces the default. This chart shows the 
 Only a small starter is installed. The instructions and curriculum are downloaded on every run.
 
 ```mermaid
-flowchart LR
-    E["Edit a guide<br/>or workbook"] --> PR["Pull request<br/>and review"] --> M["Merge to main"]
-    M --> U["Next time anyone<br/>uses the skill"]
-    U --> D{"Repo<br/>reachable?"}
-    D -->|Yes| N["Uses the new version"]
-    D -->|No| O["Uses the installed copy"]
+flowchart TD
+    E["Edit a guide or workbook"]:::person --> PR["Pull request and review"]:::person
+    PR --> M[("main")]:::data
+    M -->|next time anyone uses the skill| D{"Repo reachable?"}
+    D -->|Yes| N["New version"]:::out
+    D -->|No| O["Installed copy"]:::out
+
+    classDef person fill:#1f6feb,stroke:#1f6feb,color:#ffffff
+    classDef data fill:#6e40c9,stroke:#6e40c9,color:#ffffff
+    classDef out fill:#57606a,stroke:#57606a,color:#ffffff
 ```
 
 ## Design decisions
