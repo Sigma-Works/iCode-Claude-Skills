@@ -1,74 +1,72 @@
-# Claude Skills for Coding Instructors
+# iCode Claude Skills
 
-Claude skills that help coding instructors plan classes and keep parents in the loop. They were built for small belt-based coding classes (4–10 students), but work with any lesson plans.
+Two Claude skills for iCode instructors. Name a belt, sprint and lesson, and Claude looks it up in the belt workbooks stored in this repo.
 
-## Skills
+| Skill | Say this | Get this |
+|---|---|---|
+| [`lesson-generator`](skills/lesson-generator) | "Green belt sprint 4 lessons 3 and 4" | A 100-minute interactive slide deck, lab starter files, and solutions |
+| [`report-generator`](skills/report-generator) | "Report for green belt sprint 4 lesson 3 and lesson 4" | Tick the objectives you covered, add names if you like, and get a 150–200 word report for management |
 
-| Skill | What it does | Input | Output |
-|---|---|---|---|
-| [`lesson-generator`](lesson-generator) | Turns lesson plans into a ready-to-teach slide deck with a web-game break after each learning goal | Lesson-plan files (PDF, Word, text) | A 60–90 minute slide deck with speaker notes |
-| [`report-generator`](report-generator) | Writes a short parent update about what the class learned | Lesson plans or a lesson-generator deck, plus student names | Date, belt/sprint/lessons, student list, and a 150-word report |
+You can also attach lesson plans. The lesson generator then asks if they're for a belt (100 minutes) or a camp (6 hours).
 
-## Workflow
+## Belts available
 
-The two skills are designed to be used together:
+STEM Jr, Foundation, White, Gray, Orange, Yellow v1 (Sprints 1–9), Yellow v2 (Sprints 1–4), Green and Red. For Blue, Black and camps, attach the lesson plans.
 
-1. **Before class:** attach the lesson plans and ask Claude to make the slides (`lesson-generator`).
-2. **Teach** from the deck. Each slide shows the minute range, and speaker notes cover what to say and the answers.
-3. **After class:** ask Claude for the parent report and give it the student names (`report-generator`).
-4. Paste the report into your email or messaging tool for parents.
+Some lessons are combined in the workbooks, such as Orange Sprint 4 Lessons 7–8. Asking for either one gives you both, and Claude says so.
 
-Example prompts:
+## Install
 
-> Make a slideshow from these lesson plans. Use games from https://codepip.com/games/.
-
-> Write the parent report. Students: Aisha, Ben, Carlos, Dana
-
-## Repository structure
-
-```
-iCode-Claude-Skills/
-├── README.md
-├── lesson-generator/
-│   ├── SKILL.md      # Instructions Claude follows
-│   └── README.md     # Details, options and customizing
-└── report-generator/
-    ├── SKILL.md
-    └── README.md
-```
-
-Each skill folder is self-contained. The folder name matches the `name:` field in its `SKILL.md`.
-
-## Installation
-
-### Claude Code
-
-Copy the skill folders you want into one of:
-
-- `.claude/skills/` inside a project (shared with everyone who uses that project), or
-- `~/.claude/skills/` (just for you)
+**Claude app (claude.ai or desktop), one person.** Zip a skill's folder and upload it as a custom skill in Claude's settings. Code execution must be on, with network access allowed.
 
 ```bash
 git clone https://github.com/Sigma-Works/iCode-Claude-Skills.git
-mkdir -p ~/.claude/skills
-cp -r iCode-Claude-Skills/lesson-generator iCode-Claude-Skills/report-generator ~/.claude/skills/
+cd iCode-Claude-Skills/skills
+zip -r lesson-generator.zip lesson-generator
+zip -r report-generator.zip report-generator
 ```
 
-### Claude apps (claude.ai / desktop)
+**Claude Team or Enterprise, everyone at once.** An owner connects a **private** copy of this repo as a plugin marketplace in the organization's plugin settings and leaves automatic sync on. Claude doesn't accept public repos there.
 
-Zip a skill's folder (for example `lesson-generator/`) and upload it as a custom skill in Claude's settings. Organization admins can share uploaded skills with the whole team.
+**Claude Code.**
+
+```
+/plugin marketplace add Sigma-Works/iCode-Claude-Skills
+/plugin install icode-instructor@icode-skills
+```
+
+## How updates reach people
+
+Each `SKILL.md` is a short starter. Every time it runs, it downloads this repo and follows the current `guide.md` and workbooks, so a change merged to `main` applies the next time someone uses the skill.
+
+Reinstall only when a `SKILL.md` itself changes, for example its description. Versions installed before this setup don't check the repo, so everyone has to replace those once. If the repo is private, the download fails and Claude uses the installed copy; in that case use the Team or Enterprise option.
+
+Because instructors' Claude follows what is on `main`, only give write access to people you trust, and review changes through pull requests.
+
+## Update a workbook
+
+Save the workbook's HTML in `workbooks/` as `<belt>.html`, such as `blue.html`, or `<belt>-v2.html` for a second version. Use the same page layout as the existing ones. Then check it:
 
 ```bash
-cd iCode-Claude-Skills && zip -r lesson-generator.zip lesson-generator
+python3 scripts/lookup.py --list "blue belt"
+python3 -m unittest discover scripts
 ```
 
-## Contributing
+If the number of skills in a workbook changes, update its total in `scripts/test_lookup.py`.
 
-- Add a new skill as its own top-level folder with a `SKILL.md` and a `README.md`.
-- Keep the `description` in each `SKILL.md` frontmatter clear about **when** to use the skill; Claude uses it to decide when the skill applies.
-- Test changes on real lesson plans before merging.
-- Don't commit build artifacts such as `.zip` files.
+The Green and Red files leave out the images and PDF embedded in the published pages, which keeps downloads quick.
+
+## What's here
+
+```
+skills/<name>/SKILL.md   starter: gets the repo, finds the lesson
+skills/<name>/guide.md   the full instructions; edit this one
+workbooks/               one HTML workbook per belt
+scripts/lookup.py        finds a lesson from a plain-English request
+scripts/check_lab.py     checks that a lab's starter and solution match
+.claude-plugin/          lets Claude install the repo as a plugin
+```
 
 ## Privacy
 
-`report-generator` uses student first names supplied by the teacher in the conversation. Don't commit real student names, reports, or lesson materials containing student information to this repo.
+This repo is public. Don't commit student names, reports or internal lesson plans.

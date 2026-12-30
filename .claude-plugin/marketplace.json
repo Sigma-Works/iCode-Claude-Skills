@@ -1,0 +1,12 @@
+{
+  "name": "icode-skills",
+  "description": "Claude skills for iCode instructors.",
+  "owner": { "name": "Sigma-Works" },
+  "plugins": [
+    {
+      "name": "icode-instructor",
+      "source": "./",
+      "description": "Slide decks with labs and class reports for iCode belts and camps."
+    }
+  ]
+}
