@@ -52,6 +52,8 @@ Write out the schedule first. The minutes must add up to the class length exactl
 
 The workbooks list what students must be able to do, not how to teach it, so write the explanations, examples and code yourself. With attached plans, use their definitions, examples and project requirements as written.
 
+Write for a US school: dollars, US spelling and US units.
+
 Use the instructor notes from the lookup. They flag mistakes in iCode's own material: teach the corrected version and mention it in the speaker notes. Never put those notes on a slide.
 
 ## Labs
@@ -74,7 +76,11 @@ total = 0
 total = sum(scores)
 ```
 
-Use the lesson's real language and file type (`.py`, `.html`, `.js`, `.cs`, `.lua`, `.ino`), and include any data files the lab needs. For block or visual tools (Scratch, MakeCode, App Inventor, Blueprints), make the starter and solution step-by-step build sheets that name the exact blocks, with the same `TODO 1:` and `SOLUTION 1:` numbering.
+Use the lesson's real language and file type (`.py`, `.html`, `.js`, `.cs`, `.lua`, `.ino`), and include any data files the lab needs. Keep code lines to 60 characters, comments included, so they fit on a slide.
+
+**When the lesson calls for real data, use real data.** Download a public dataset with `git clone` from GitHub, since other sites are often blocked, and open the file before you build on it. For US births, use `https://github.com/jakevdp/data-CDCbirths` (`births.csv`, 1969 to 2008). If no real dataset can be reached, make a practice file, call it practice data on the slides as well as in the notes, and tell the instructor. Never name a dataset, link or repo you haven't opened. Copy sample rows and expected output from the actual file and an actual run.
+
+For block or visual tools (Scratch, MakeCode, App Inventor, Blueprints), make the starter and solution step-by-step build sheets that name the exact blocks, with the same `TODO 1:` and `SOLUTION 1:` numbering.
 
 Check every pair, then run the solution and confirm that its output is right. Say so in the hand-off if it can't run here because it needs a drone, a board or an engine.
 
@@ -102,11 +108,13 @@ Lessons with no programming (robot building, circuits, design, unplugged) get a 
 
 Camp decks add break, lunch and energizer slides with the time to be back.
 
-A belt deck runs about 30–45 slides and a camp deck about 55–75. Reuse a few layouts.
+A belt deck runs about 35–50 slides and a camp deck about 55–75. Reuse a few layouts.
 
 **Make it interactive.** Students should do something at least every 5 minutes: predict the output, spot the bug, vote with your feet, race a partner, act out the algorithm. Reveal answers on a click. Where the format allows live embeds, add 2–4 small ones that teach the idea, such as a slider that moves the mean or a sorting race. Keep one theme or story running through the deck, matched to the age group.
 
-**Make it readable from the back row.** One idea per slide, big type, short sentences, at most 12 lines of code in a monospace font on a dark panel. Game slides and lab slides each get their own look.
+**Make it readable from the back row.** One idea per slide, at most 3 questions with reveals on a slide, big type, short sentences, at most 12 lines of code in a monospace font on a dark panel. Game slides and lab slides each get their own look.
+
+**Nothing may be cut off or overlap**, including after every answer is revealed. Leave room for the answers when you lay out the slide, and keep page numbers and navigation buttons apart.
 
 **Speaker notes on every slide**: the objective, what to say, the expected answers, common mistakes, and what to cut if time is short. Put the minute range in the footer.
 
@@ -126,6 +134,8 @@ On the slide: the name, the link, which levels, the minutes, and a stretch goal.
 - The minutes add up to exactly 100, or 6 hours, or the time given
 - Lab pairs pass the check, solutions ran, and slide code matches the files
 - Every step has its solution slide
-- Every link was opened
+- Every link was opened, including any named in the notes
+- Nothing is cut off with every answer revealed. Render the slides and look if you can; otherwise count the lines on the fullest slides and tell the instructor you couldn't look
+- Sample data and expected output match the files
 
 Then give the instructor, in a few lines: the deck, the lab files (student starters separate from solutions, zipped if there are several), anything to set up before class, anything you couldn't check, and what to cut if class runs long. Mention that `report-generator` can write the report afterwards.
