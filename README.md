@@ -9,7 +9,27 @@
 
 **What it covers:** 9 workbooks · 76 sprints · 607 class hours · 2,375 learning objectives
 
-[How it works](#how-it-works) · [Design decisions](#design-decisions) · [Install](#install) · [Maintain](#maintain) · [Security and privacy](#security-and-privacy)
+[Install](#install) · [How it works](#how-it-works) · [Design decisions](#design-decisions) · [Belts available](#belts-available) · [Maintain](#maintain) · [Security and privacy](#security-and-privacy)
+
+## Install
+
+**Claude app (claude.ai or desktop), one person.** Zip a skill's folder and upload it as a custom skill in Claude's settings. Code execution must be on, with network access allowed.
+
+```bash
+git clone https://github.com/Sigma-Works/iCode-Claude-Skills.git
+cd iCode-Claude-Skills/skills
+zip -r lesson-generator.zip lesson-generator
+zip -r report-generator.zip report-generator
+```
+
+**Claude Team or Enterprise, everyone at once.** An owner connects a **private** copy of this repo as a plugin marketplace in the organization's plugin settings and leaves automatic sync on. Claude doesn't accept public repos there.
+
+**Claude Code.**
+
+```
+/plugin marketplace add Sigma-Works/iCode-Claude-Skills
+/plugin install icode-instructor@icode-skills
+```
 
 ## How it works
 
@@ -145,26 +165,6 @@ python3 -m unittest discover scripts
 For Blue, Black and camps, attach the lesson plans.
 
 Some lessons are combined in the workbooks, such as Orange Sprint 4 Lessons 7–8. Asking for either one gives you both, and Claude says so.
-
-## Install
-
-**Claude app (claude.ai or desktop), one person.** Zip a skill's folder and upload it as a custom skill in Claude's settings. Code execution must be on, with network access allowed.
-
-```bash
-git clone https://github.com/Sigma-Works/iCode-Claude-Skills.git
-cd iCode-Claude-Skills/skills
-zip -r lesson-generator.zip lesson-generator
-zip -r report-generator.zip report-generator
-```
-
-**Claude Team or Enterprise, everyone at once.** An owner connects a **private** copy of this repo as a plugin marketplace in the organization's plugin settings and leaves automatic sync on. Claude doesn't accept public repos there.
-
-**Claude Code.**
-
-```
-/plugin marketplace add Sigma-Works/iCode-Claude-Skills
-/plugin install icode-instructor@icode-skills
-```
 
 ## Maintain
 
