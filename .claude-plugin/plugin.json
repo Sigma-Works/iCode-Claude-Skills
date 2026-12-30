@@ -1,0 +1,6 @@
+{
+  "name": "icode-instructor",
+  "description": "Slide decks with labs and class reports for iCode belts and camps, from the belt workbooks or attached lesson plans.",
+  "author": { "name": "Sigma-Works" },
+  "repository": "https://github.com/Sigma-Works/iCode-Claude-Skills"
+}
